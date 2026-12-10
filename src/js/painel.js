@@ -19,7 +19,7 @@ import {
 document.documentElement.style.visibility = "hidden";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Elementos do formulário de veículos
+  // Elementos do painel
   const formVeiculo = document.getElementById("formVeiculo");
   const veiculoId = document.getElementById("veiculoId");
   const marca = document.getElementById("marca");
@@ -34,28 +34,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const botaoSair = document.getElementById("botaoSair");
 
   const mensagemPainel = document.getElementById("mensagemPainel");
-  const listaVeiculosAdmin = document.getElementById("listaVeiculosAdmin");
-
-  // Elementos das solicitações
+  const listaVeiculos = document.getElementById("listaVeiculosAdmin");
   const listaSolicitacoes = document.getElementById("listaSolicitacoes");
   const mensagemSolicitacoes = document.getElementById("mensagemSolicitacoes");
 
-  let pararDeObservarVeiculos = null;
-  let pararDeObservarSolicitacoes = null;
+  let pararVeiculos = null;
+  let pararSolicitacoes = null;
 
-  function mostrarMensagem(mensagem) {
-    mensagemPainel.textContent = mensagem;
-  }
+  // Funções auxiliares
+  function criarElemento(tag, classe, texto) {
+    const elemento = document.createElement(tag);
 
-  function mostrarMensagemSolicitacoes(mensagem) {
-    mensagemSolicitacoes.textContent = mensagem;
-  }
+    if (classe) elemento.classList.add(classe);
+    if (texto !== undefined) elemento.textContent = texto;
 
-  function limparFormulario() {
-    formVeiculo.reset();
-    veiculoId.value = "";
-    botaoSalvar.textContent = "Cadastrar veículo";
-    botaoCancelar.hidden = true;
+    return elemento;
   }
 
   function formatarPreco(valor) {
@@ -65,11 +58,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function criarCardAdmin(veiculo) {
-    const card = document.createElement("article");
-    card.classList.add("veiculo-admin");
+  function limparFormulario() {
+    formVeiculo.reset();
+    veiculoId.value = "";
+    botaoSalvar.textContent = "Cadastrar veículo";
+    botaoCancelar.hidden = true;
+  }
 
-    const foto = document.createElement("img");
+  // Cria os cards dos veículos
+  function criarCardVeiculo(veiculo) {
+    const card = criarElemento("article", "veiculo-admin");
+    const foto = criarElemento("img");
+
     foto.src = veiculo.imagem || "";
     foto.alt = `${veiculo.marca || ""} ${veiculo.modelo || ""}`;
     foto.loading = "lazy";
@@ -79,24 +79,19 @@ document.addEventListener("DOMContentLoaded", () => {
       foto.alt = "Imagem não disponível";
     });
 
-    const nome = document.createElement("h3");
-    nome.textContent = `${veiculo.marca || ""} ${veiculo.modelo || ""}`;
+    card.append(
+      foto,
+      criarElemento("h3", "", `${veiculo.marca || ""} ${veiculo.modelo || ""}`),
+      criarElemento("p", "", `Ano: ${veiculo.ano || "Não informado"}`),
+      criarElemento("p", "", formatarPreco(veiculo.preco))
+    );
 
-    const anoVeiculo = document.createElement("p");
-    anoVeiculo.textContent = `Ano: ${veiculo.ano || "Não informado"}`;
+    const botoes = criarElemento("div", "veiculo-admin-botoes");
 
-    const precoVeiculo = document.createElement("p");
-    precoVeiculo.textContent = formatarPreco(veiculo.preco);
+    const editar = criarElemento("button", "btn-editar", "Editar");
+    editar.type = "button";
 
-    const botoes = document.createElement("div");
-    botoes.classList.add("veiculo-admin-botoes");
-
-    const botaoEditar = document.createElement("button");
-    botaoEditar.type = "button";
-    botaoEditar.classList.add("btn-editar");
-    botaoEditar.textContent = "Editar";
-
-    botaoEditar.addEventListener("click", () => {
+    editar.addEventListener("click", () => {
       veiculoId.value = veiculo.id;
       marca.value = veiculo.marca || "";
       modelo.value = veiculo.modelo || "";
@@ -107,262 +102,181 @@ document.addEventListener("DOMContentLoaded", () => {
 
       botaoSalvar.textContent = "Salvar alterações";
       botaoCancelar.hidden = false;
+      mensagemPainel.textContent = "Editando veículo selecionado.";
 
-      mostrarMensagem("Editando veículo selecionado.");
-
-      formVeiculo.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      formVeiculo.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    const botaoExcluir = document.createElement("button");
-    botaoExcluir.type = "button";
-    botaoExcluir.classList.add("btn-excluir");
-    botaoExcluir.textContent = "Excluir";
+    const excluir = criarElemento("button", "btn-excluir", "Excluir");
+    excluir.type = "button";
 
-    botaoExcluir.addEventListener("click", async () => {
-      const confirmar = window.confirm(
-        `Deseja realmente excluir ${veiculo.marca} ${veiculo.modelo}?`
-      );
-
-      if (!confirmar) return;
+    excluir.addEventListener("click", async () => {
+      if (!confirm(`Deseja realmente excluir ${veiculo.marca} ${veiculo.modelo}?`)) {
+        return;
+      }
 
       try {
         await deleteDoc(doc(db, "veiculos", veiculo.id));
-        mostrarMensagem("Veículo excluído com sucesso.");
+        mensagemPainel.textContent = "Veículo excluído com sucesso.";
 
-        if (veiculoId.value === veiculo.id) {
-          limparFormulario();
-        }
+        if (veiculoId.value === veiculo.id) limparFormulario();
       } catch (erro) {
         console.error("Erro ao excluir veículo:", erro);
-        mostrarMensagem("Não foi possível excluir o veículo.");
+        mensagemPainel.textContent = "Não foi possível excluir o veículo.";
       }
     });
 
-    botoes.append(botaoEditar, botaoExcluir);
-    card.append(foto, nome, anoVeiculo, precoVeiculo, botoes);
+    botoes.append(editar, excluir);
+    card.appendChild(botoes);
 
     return card;
   }
 
+  // Busca os veículos cadastrados
   function carregarVeiculos() {
-    const consulta = collection(db, "veiculos");
+    pararVeiculos = onSnapshot(collection(db, "veiculos"), (snapshot) => {
+      listaVeiculos.innerHTML = "";
 
-    pararDeObservarVeiculos = onSnapshot(
-      consulta,
-      (snapshot) => {
-        listaVeiculosAdmin.innerHTML = "";
-
-        if (snapshot.empty) {
-          const mensagem = document.createElement("p");
-          mensagem.textContent = "Nenhum veículo cadastrado até o momento.";
-          listaVeiculosAdmin.appendChild(mensagem);
-          return;
-        }
-
-        snapshot.forEach((documento) => {
-          const veiculo = {
-            id: documento.id,
-            ...documento.data()
-          };
-
-          listaVeiculosAdmin.appendChild(criarCardAdmin(veiculo));
-        });
-      },
-      (erro) => {
-        console.error("Erro ao carregar veículos:", erro);
-        mostrarMensagem("Não foi possível carregar a lista de veículos.");
+      if (snapshot.empty) {
+        listaVeiculos.appendChild(
+          criarElemento("p", "", "Nenhum veículo cadastrado até o momento.")
+        );
+        return;
       }
-    );
+
+      snapshot.forEach((documento) => {
+        const veiculo = { id: documento.id, ...documento.data() };
+        listaVeiculos.appendChild(criarCardVeiculo(veiculo));
+      });
+    }, (erro) => {
+      console.error("Erro ao carregar veículos:", erro);
+      mensagemPainel.textContent = "Não foi possível carregar a lista de veículos.";
+    });
   }
 
+  // Cria os cards das solicitações
   function criarCardSolicitacao(solicitacao) {
-    const card = document.createElement("article");
-    card.classList.add("solicitacao-card");
-
-    const cabecalho = document.createElement("div");
-    cabecalho.classList.add("solicitacao-cabecalho");
-
-    const cliente = document.createElement("h3");
-    cliente.textContent = solicitacao.nomeCompleto || "Cliente sem nome";
-
-    const status = document.createElement("span");
-    status.classList.add("solicitacao-status");
-    status.textContent = solicitacao.status || "Pendente";
-
-    cabecalho.append(cliente, status);
-
-    const dados = document.createElement("div");
-    dados.classList.add("solicitacao-dados");
-
-    const emailCliente = document.createElement("p");
-    emailCliente.textContent = `E-mail: ${solicitacao.email || "Não informado"}`;
-
-    const telefoneCliente = document.createElement("p");
-    telefoneCliente.textContent = `Telefone: ${solicitacao.telefone || "Não informado"}`;
-
-    const localizacao = document.createElement("p");
-    localizacao.textContent =
-      `Localização: ${solicitacao.cidade || "Não informada"} - ${solicitacao.estado || ""}`;
-
+    const card = criarElemento("article", "solicitacao-card");
+    const cabecalho = criarElemento("div", "solicitacao-cabecalho");
+    const dados = criarElemento("div", "solicitacao-dados");
+    const acoes = criarElemento("div", "solicitacao-acoes");
     const veiculo = solicitacao.veiculo || {};
 
-    const nomeVeiculo = document.createElement("p");
-    nomeVeiculo.textContent =
-      `Veículo: ${veiculo.marca || ""} ${veiculo.modelo || ""} ${veiculo.ano ? `(${veiculo.ano})` : ""}`.trim();
-
-    const precoVeiculo = document.createElement("p");
-    precoVeiculo.textContent = `Preço anunciado: ${formatarPreco(veiculo.preco)}`;
-
-    const mensagemCliente = document.createElement("p");
-    mensagemCliente.classList.add("solicitacao-mensagem");
-    mensagemCliente.textContent =
-      `Mensagem: ${solicitacao.mensagem || "Nenhuma mensagem enviada."}`;
-
-    dados.append(
-      emailCliente,
-      telefoneCliente,
-      localizacao,
-      nomeVeiculo,
-      precoVeiculo,
-      mensagemCliente
+    cabecalho.append(
+      criarElemento("h3", "", solicitacao.nomeCompleto || "Cliente sem nome"),
+      criarElemento("span", "solicitacao-status", solicitacao.status || "Pendente")
     );
 
-    const acoes = document.createElement("div");
-    acoes.classList.add("solicitacao-acoes");
-
-    const seletorStatus = document.createElement("select");
-    seletorStatus.classList.add("seletor-status");
-    seletorStatus.setAttribute("aria-label", "Status da solicitação");
-
-    const opcoesStatus = [
-      "Pendente",
-      "Em atendimento",
-      "Concluída"
+    const informacoes = [
+      `E-mail: ${solicitacao.email || "Não informado"}`,
+      `Telefone: ${solicitacao.telefone || "Não informado"}`,
+      `Localização: ${solicitacao.cidade || "Não informada"} - ${solicitacao.estado || ""}`,
+      `Veículo: ${veiculo.marca || ""} ${veiculo.modelo || ""} ${veiculo.ano ? `(${veiculo.ano})` : ""}`,
+      `Preço anunciado: ${formatarPreco(veiculo.preco)}`,
+      `Mensagem: ${solicitacao.mensagem || "Nenhuma mensagem enviada."}`
     ];
 
-    opcoesStatus.forEach((opcao) => {
-      const item = document.createElement("option");
-      item.value = opcao;
-      item.textContent = opcao;
-      seletorStatus.appendChild(item);
+    informacoes.forEach((texto, indice) => {
+      const classe = indice === 5 ? "solicitacao-mensagem" : "";
+      dados.appendChild(criarElemento("p", classe, texto));
     });
 
-    seletorStatus.value = opcoesStatus.includes(solicitacao.status)
+    const seletor = criarElemento("select", "seletor-status");
+    seletor.setAttribute("aria-label", "Status da solicitação");
+
+    ["Pendente", "Em atendimento", "Concluída"].forEach((opcao) => {
+      const item = criarElemento("option", "", opcao);
+      item.value = opcao;
+      seletor.appendChild(item);
+    });
+
+    seletor.value = ["Pendente", "Em atendimento", "Concluída"].includes(solicitacao.status)
       ? solicitacao.status
       : "Pendente";
 
-    const botaoAtualizar = document.createElement("button");
-    botaoAtualizar.type = "button";
-    botaoAtualizar.classList.add("btn-atualizar");
-    botaoAtualizar.textContent = "Atualizar status";
+    const atualizar = criarElemento("button", "btn-atualizar", "Atualizar status");
+    atualizar.type = "button";
 
-    botaoAtualizar.addEventListener("click", async () => {
-      botaoAtualizar.disabled = true;
+    atualizar.addEventListener("click", async () => {
+      atualizar.disabled = true;
 
       try {
-        await updateDoc(
-          doc(db, "solicitacoes_interesse", solicitacao.id),
-          {
-            status: seletorStatus.value,
-            atualizadoEm: serverTimestamp()
-          }
-        );
+        await updateDoc(doc(db, "solicitacoes_interesse", solicitacao.id), {
+          status: seletor.value,
+          atualizadoEm: serverTimestamp()
+        });
 
-        mostrarMensagemSolicitacoes("Status atualizado com sucesso.");
+        mensagemSolicitacoes.textContent = "Status atualizado com sucesso.";
       } catch (erro) {
         console.error("Erro ao atualizar solicitação:", erro);
-        mostrarMensagemSolicitacoes("Não foi possível atualizar o status.");
-      } finally {
-        botaoAtualizar.disabled = false;
+        mensagemSolicitacoes.textContent = "Não foi possível atualizar o status.";
       }
+
+      atualizar.disabled = false;
     });
 
-    const botaoExcluir = document.createElement("button");
-    botaoExcluir.type = "button";
-    botaoExcluir.classList.add("btn-excluir");
-    botaoExcluir.textContent = "Excluir";
+    const excluir = criarElemento("button", "btn-excluir", "Excluir");
+    excluir.type = "button";
 
-    botaoExcluir.addEventListener("click", async () => {
-      const confirmar = window.confirm(
-        `Deseja excluir a solicitação de ${solicitacao.nomeCompleto || "este cliente"}?`
-      );
+    excluir.addEventListener("click", async () => {
+      if (!confirm(`Deseja excluir a solicitação de ${solicitacao.nomeCompleto || "este cliente"}?`)) {
+        return;
+      }
 
-      if (!confirmar) return;
-
-      botaoExcluir.disabled = true;
+      excluir.disabled = true;
 
       try {
-        await deleteDoc(
-          doc(db, "solicitacoes_interesse", solicitacao.id)
-        );
-
-        mostrarMensagemSolicitacoes("Solicitação excluída com sucesso.");
+        await deleteDoc(doc(db, "solicitacoes_interesse", solicitacao.id));
+        mensagemSolicitacoes.textContent = "Solicitação excluída com sucesso.";
       } catch (erro) {
         console.error("Erro ao excluir solicitação:", erro);
-        mostrarMensagemSolicitacoes("Não foi possível excluir a solicitação.");
-        botaoExcluir.disabled = false;
+        mensagemSolicitacoes.textContent = "Não foi possível excluir a solicitação.";
+        excluir.disabled = false;
       }
     });
 
-    acoes.append(seletorStatus, botaoAtualizar, botaoExcluir);
-
+    acoes.append(seletor, atualizar, excluir);
     card.append(cabecalho, dados, acoes);
 
     return card;
   }
 
+  // Busca as solicitações recebidas
   function carregarSolicitacoes() {
-    const consulta = collection(db, "solicitacoes_interesse");
+    pararSolicitacoes = onSnapshot(collection(db, "solicitacoes_interesse"), (snapshot) => {
+      listaSolicitacoes.innerHTML = "";
 
-    pararDeObservarSolicitacoes = onSnapshot(
-      consulta,
-      (snapshot) => {
-        listaSolicitacoes.innerHTML = "";
-
-        if (snapshot.empty) {
-          const mensagem = document.createElement("p");
-          mensagem.classList.add("painel-vazio");
-          mensagem.textContent = "Nenhuma solicitação recebida até o momento.";
-
-          listaSolicitacoes.appendChild(mensagem);
-          return;
-        }
-
-        const solicitacoes = snapshot.docs.map((documento) => ({
-          id: documento.id,
-          ...documento.data()
-        }));
-
-        solicitacoes.sort((a, b) => {
-          const dataA = a.criadoEm?.toMillis?.() || 0;
-          const dataB = b.criadoEm?.toMillis?.() || 0;
-
-          return dataB - dataA;
-        });
-
-        solicitacoes.forEach((solicitacao) => {
-          listaSolicitacoes.appendChild(
-            criarCardSolicitacao(solicitacao)
-          );
-        });
-      },
-      (erro) => {
-        console.error("Erro ao carregar solicitações:", erro);
-        mostrarMensagemSolicitacoes(
-          "Não foi possível carregar as solicitações. Verifique as regras do Firestore."
+      if (snapshot.empty) {
+        listaSolicitacoes.appendChild(
+          criarElemento("p", "painel-vazio", "Nenhuma solicitação recebida até o momento.")
         );
+        return;
       }
-    );
+
+      const solicitacoes = snapshot.docs.map((documento) => ({
+        id: documento.id,
+        ...documento.data()
+      }));
+
+      solicitacoes.sort((a, b) => {
+        return (b.criadoEm?.toMillis() || 0) - (a.criadoEm?.toMillis() || 0);
+      });
+
+      solicitacoes.forEach((solicitacao) => {
+        listaSolicitacoes.appendChild(criarCardSolicitacao(solicitacao));
+      });
+    }, (erro) => {
+      console.error("Erro ao carregar solicitações:", erro);
+      mensagemSolicitacoes.textContent =
+        "Não foi possível carregar as solicitações. Verifique as regras do Firestore.";
+    });
   }
 
-  // Cadastro e edição de veículos
+  // Cadastra ou edita um veículo
   formVeiculo.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
-    const dadosVeiculo = {
+    const dados = {
       marca: marca.value.trim(),
       modelo: modelo.value.trim(),
       ano: Number(ano.value),
@@ -372,27 +286,23 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (
-      !dadosVeiculo.marca ||
-      !dadosVeiculo.modelo ||
-      !dadosVeiculo.imagem ||
-      !Number.isInteger(dadosVeiculo.ano) ||
-      dadosVeiculo.ano < 1886 ||
-      !Number.isFinite(dadosVeiculo.preco) ||
-      dadosVeiculo.preco <= 0
+      !dados.marca || !dados.modelo || !dados.imagem ||
+      !Number.isInteger(dados.ano) || dados.ano < 1886 ||
+      !Number.isFinite(dados.preco) || dados.preco <= 0
     ) {
-      mostrarMensagem("Confira os dados preenchidos antes de continuar.");
+      mensagemPainel.textContent = "Confira os dados preenchidos antes de continuar.";
       return;
     }
 
     try {
-      const urlImagem = new URL(dadosVeiculo.imagem);
+      const url = new URL(dados.imagem);
 
-      if (!["http:", "https:"].includes(urlImagem.protocol)) {
-        mostrarMensagem("Informe um endereço de imagem válido.");
+      if (!["http:", "https:"].includes(url.protocol)) {
+        mensagemPainel.textContent = "Informe um endereço de imagem válido.";
         return;
       }
-    } catch {
-      mostrarMensagem("Informe um endereço de imagem válido.");
+    } catch (erro) {
+      mensagemPainel.textContent = "Informe um endereço de imagem válido.";
       return;
     }
 
@@ -400,36 +310,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       if (veiculoId.value) {
-        await updateDoc(
-          doc(db, "veiculos", veiculoId.value),
-          dadosVeiculo
-        );
-
-        mostrarMensagem("Veículo atualizado com sucesso.");
+        await updateDoc(doc(db, "veiculos", veiculoId.value), dados);
+        mensagemPainel.textContent = "Veículo atualizado com sucesso.";
       } else {
         await addDoc(collection(db, "veiculos"), {
-          ...dadosVeiculo,
+          ...dados,
           ativo: true,
           criadoEm: serverTimestamp(),
           atualizadoEm: serverTimestamp()
         });
 
-        mostrarMensagem("Veículo cadastrado com sucesso.");
+        mensagemPainel.textContent = "Veículo cadastrado com sucesso.";
       }
 
       limparFormulario();
-
     } catch (erro) {
       console.error("Erro ao salvar veículo:", erro);
-      mostrarMensagem("Não foi possível salvar o veículo.");
-    } finally {
-      botaoSalvar.disabled = false;
+      mensagemPainel.textContent = "Não foi possível salvar o veículo.";
     }
+
+    botaoSalvar.disabled = false;
   });
 
+  // Botões do painel
   botaoCancelar.addEventListener("click", () => {
     limparFormulario();
-    mostrarMensagem("Edição cancelada.");
+    mensagemPainel.textContent = "Edição cancelada.";
   });
 
   botaoSair.addEventListener("click", async () => {
@@ -438,19 +344,15 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.replace("login.html");
     } catch (erro) {
       console.error("Erro ao sair da conta:", erro);
-      mostrarMensagem("Não foi possível encerrar a sessão.");
+      mensagemPainel.textContent = "Não foi possível encerrar a sessão.";
     }
   });
 
+  // Verifica se o usuário está conectado
   onAuthStateChanged(auth, (usuario) => {
     if (!usuario) {
-      if (pararDeObservarVeiculos) {
-        pararDeObservarVeiculos();
-      }
-
-      if (pararDeObservarSolicitacoes) {
-        pararDeObservarSolicitacoes();
-      }
+      if (pararVeiculos) pararVeiculos();
+      if (pararSolicitacoes) pararSolicitacoes();
 
       window.location.replace("login.html");
       return;
@@ -458,12 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.documentElement.style.visibility = "visible";
 
-    if (!pararDeObservarVeiculos) {
-      carregarVeiculos();
-    }
-
-    if (!pararDeObservarSolicitacoes) {
-      carregarSolicitacoes();
-    }
+    if (!pararVeiculos) carregarVeiculos();
+    if (!pararSolicitacoes) carregarSolicitacoes();
   });
 });

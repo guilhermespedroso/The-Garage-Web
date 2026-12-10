@@ -22,18 +22,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Atualiza as marcas disponíveis no filtro
   function atualizarMarcas() {
     const marcaSelecionada = filtroMarca.value;
 
-    const marcas = [...new Set(
-      veiculos.map((veiculo) => veiculo.marca)
-    )].sort();
+    const marcas = [...new Set(veiculos.map((veiculo) => veiculo.marca))].sort();
 
     filtroMarca.innerHTML = '<option value="">Todas as marcas</option>';
 
     marcas.forEach((marca) => {
       const opcao = document.createElement("option");
-
       opcao.value = marca;
       opcao.textContent = marca;
 
@@ -45,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Cria o card de cada veículo
   function criarCard(veiculo) {
     const card = document.createElement("article");
     card.classList.add("card-veiculo");
@@ -83,21 +82,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return card;
   }
 
+  // Pesquisa, filtra e organiza os veículos
   function renderizarVeiculos() {
     const pesquisa = buscarVeiculo.value.trim().toLowerCase();
     const marcaSelecionada = filtroMarca.value;
     const ordenacao = ordenarVeiculos.value;
 
     let resultado = veiculos.filter((veiculo) => {
-      const nomeCompleto =
-        `${veiculo.marca} ${veiculo.modelo}`.toLowerCase();
+      const nome = `${veiculo.marca} ${veiculo.modelo}`.toLowerCase();
 
-      const correspondePesquisa = nomeCompleto.includes(pesquisa);
-
-      const correspondeMarca =
-        !marcaSelecionada || veiculo.marca === marcaSelecionada;
-
-      return correspondePesquisa && correspondeMarca;
+      return nome.includes(pesquisa) &&
+        (!marcaSelecionada || veiculo.marca === marcaSelecionada);
     });
 
     if (ordenacao === "menor-preco") {
@@ -138,44 +133,39 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Eventos dos filtros
   buscarVeiculo.addEventListener("input", renderizarVeiculos);
   filtroMarca.addEventListener("change", renderizarVeiculos);
   ordenarVeiculos.addEventListener("change", renderizarVeiculos);
 
-  const consultaVeiculos = collection(db, "veiculos");
+  // Carrega os veículos do Firestore
+  onSnapshot(collection(db, "veiculos"), (snapshot) => {
+    veiculos = snapshot.docs.map((documento) => {
+      const dados = documento.data();
 
-  onSnapshot(
-    consultaVeiculos,
-    (snapshot) => {
-      veiculos = snapshot.docs
-        .map((documento) => {
-          const dados = documento.data();
+      return {
+        id: documento.id,
+        marca: dados.marca || "",
+        modelo: dados.modelo || "",
+        ano: Number(dados.ano) || 0,
+        preco: Number(dados.preco) || 0,
+        imagem: dados.imagem || "",
+        descricao: dados.descricao || "",
+        ativo: dados.ativo !== false
+      };
+    }).filter((veiculo) => veiculo.ativo);
 
-          return {
-            id: documento.id,
-            marca: dados.marca || "",
-            modelo: dados.modelo || "",
-            ano: Number(dados.ano) || 0,
-            preco: Number(dados.preco) || 0,
-            imagem: dados.imagem || "",
-            descricao: dados.descricao || "",
-            ativo: dados.ativo !== false
-          };
-        })
-        .filter((veiculo) => veiculo.ativo);
+    atualizarMarcas();
+    renderizarVeiculos();
 
-      atualizarMarcas();
-      renderizarVeiculos();
-    },
-    (erro) => {
-      console.error("Erro ao carregar os veículos:", erro);
+  }, (erro) => {
+    console.error("Erro ao carregar os veículos:", erro);
 
-      catalogoVazio.style.display = "block";
-      catalogoVazio.querySelector("h3").textContent =
-        "Não foi possível carregar os veículos";
+    catalogoVazio.style.display = "block";
+    catalogoVazio.querySelector("h3").textContent =
+      "Não foi possível carregar os veículos";
 
-      catalogoVazio.querySelector("p").textContent =
-        "Tente novamente mais tarde.";
-    }
-  );
+    catalogoVazio.querySelector("p").textContent =
+      "Tente novamente mais tarde.";
+  });
 });
