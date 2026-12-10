@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="The Garage - Concessionária especializada em veículos antigos e clássicos."
+    />
+
+    <title>The Garage | Veículos Clássicos</title>
+
+    <link rel="stylesheet" href="src/css/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" src="src/js/script.js"></script>
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+      <div class="container cabecalho-conteudo">
+        <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+        <nav class="menu">
+          <a href="#inicio">Início</a>
+          <a href="#veiculos">Veículos</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Banner principal -->
+    <main>
+      <section class="banner" id="inicio">
+        <div class="banner-overlay"></div>
+
+        <div class="container banner-conteudo">
+          <span class="subtitulo"> THE GARAGE • AUTOMÓVEIS CLÁSSICOS </span>
+
+          <h1>
+            A história nunca<br />
+            sai de <span>moda.</span>
+          </h1>
+
+          <p>
+            Uma paixão por automóveis que marcaram gerações. Descubra clássicos
+            que continuam fazendo história.
+          </p>
+
+          <a href="#veiculos" class="botao-principal"> Explorar veículos </a>
+        </div>
+      </section>
+
+      <!-- Catálogo de veículos -->
+      <section class="secao-veiculos" id="veiculos">
+        <div class="container">
+          <div class="secao-cabecalho">
+            <div>
+              <span class="subtitulo">NOSSA COLEÇÃO</span>
+
+              <h2>Veículos em <span>destaque</span></h2>
+
+              <p>Conheça os automóveis disponíveis em nossa coleção.</p>
+            </div>
+          </div>
+
+          <!-- Filtros -->
+          <div class="filtros">
+            <div class="campo-busca">
+              <input
+                type="search"
+                id="buscarVeiculo"
+                placeholder="Buscar por marca ou modelo..."
+              />
+            </div>
+
+            <select id="filtroMarca">
+              <option value="">Todas as marcas</option>
+            </select>
+
+            <select id="ordenarVeiculos">
+              <option value="">Ordenar por</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="mais-novo">Ano mais recente</option>
+              <option value="mais-antigo">Ano mais antigo</option>
+            </select>
+          </div>
+
+          <!-- Veículos carregados pelo JavaScript -->
+          <div class="lista-veiculos" id="listaVeiculos">
+            <!-- Os veículos serão carregados pelo Firebase. -->
+          </div>
+
+          <!-- Mensagem para catálogo vazio -->
+          <div class="catalogo-vazio" id="catalogoVazio">
+            <h3>Nenhum veículo disponível</h3>
+
+            <p>
+              Nossa coleção está sendo preparada. Em breve teremos novidades!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre a concessionária -->
+      <section class="secao-sobre" id="sobre">
+        <div class="container sobre-conteudo">
+          <div class="sobre-texto">
+            <span class="subtitulo">NOSSA HISTÓRIA</span>
+
+            <h2>
+              Mais que carros,<br />
+              verdadeiras <span>histórias.</span>
+            </h2>
+
+            <p>
+              A The Garage nasceu da paixão por automóveis clássicos e pela
+              história que cada veículo carrega.
+            </p>
+
+            <p>
+              Nosso propósito é conectar pessoas a automóveis especiais que
+              continuam despertando admiração através das gerações.
+            </p>
+
+            <a href="#veiculos" class="botao-secundario">
+              Conheça nossa coleção
+            </a>
+          </div>
+
+          <div class="sobre-imagem">
+            <img
+              src="https://images.unsplash.com/photo-1601369174893-25455a3a44a5?auto=format&fit=crop&w=2000&q=85"
+              alt="Interior de automóvel clássico"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato -->
+      <section class="secao-contato" id="contato">
+        <div class="container contato-conteudo">
+          <span class="subtitulo">FALE CONOSCO</span>
+
+          <h2>Encontrou seu próximo <span>clássico?</span></h2>
+
+          <p>Entre em contato conosco e saiba mais sobre nossos veículos.</p>
+
+          <a href="mailto:contato@thegarage.com.br" class="botao-principal">
+            Entre em contato
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape" id="rodape">
+      <div class="container rodape-conteudo">
+        <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+        <p>Paixão por clássicos. História sobre rodas.</p>
+
+        <span class="copyright">
+          © 2026 The Garage. Todos os direitos reservados.
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

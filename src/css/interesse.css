@@ -1,0 +1,151 @@
+.pagina-interesse {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 55px 24px 80px;
+}
+
+.voltar-interesse {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.interesse-container {
+  padding: 40px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.interesse-cabecalho {
+  margin-bottom: 30px;
+}
+
+.interesse-cabecalho span {
+  color: var(--vermelho);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.interesse-cabecalho h1 {
+  margin: 10px 0;
+  font-size: 2rem;
+}
+
+.interesse-cabecalho p {
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+.veiculo-interesse {
+  padding: 18px 20px;
+  margin-bottom: 28px;
+  background: #f5f5f5;
+  border-left: 4px solid var(--vermelho);
+  border-radius: 5px;
+}
+
+.veiculo-interesse p {
+  margin-bottom: 6px;
+  color: var(--cinza);
+  font-size: 0.85rem;
+}
+
+.veiculo-interesse h2 {
+  margin-bottom: 5px;
+  font-size: 1.2rem;
+}
+
+.veiculo-interesse span {
+  color: var(--cinza);
+  font-size: 0.9rem;
+}
+
+#formInteresse {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo-interesse {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-interesse label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo-interesse input,
+.campo-interesse select,
+.campo-interesse textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.campo-interesse input:focus,
+.campo-interesse select:focus,
+.campo-interesse textarea:focus {
+  border-color: var(--vermelho);
+}
+
+.campo-interesse textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#botaoEnviarInteresse {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
+#botaoEnviarInteresse:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.mensagem-interesse {
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  color: var(--texto);
+}
+
+.mensagem-interesse.erro {
+  color: #a51e1e;
+  background: #fff0f0;
+}
+
+.mensagem-formulario {
+  color: var(--texto);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .pagina-interesse {
+    padding: 35px 16px 55px;
+  }
+
+  .interesse-container {
+    padding: 24px 18px;
+  }
+
+  .interesse-cabecalho h1 {
+    font-size: 1.6rem;
+  }
+}

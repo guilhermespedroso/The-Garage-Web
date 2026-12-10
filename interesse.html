@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Entre em contato com a The Garage e demonstre seu interesse em um veículo clássico."
+  >
+
+  <title>Tenho interesse | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/interesse.css">
+
+  <script type="module" src="src/js/interesse.js" defer></script>
+</head>
+
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">THE <span>GARAGE</span></a>
+
+      <nav class="menu">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#veiculos">Veículos</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-interesse">
+
+    <a href="javascript:history.back()" class="voltar-interesse">
+      ← Voltar
+    </a>
+
+    <section class="interesse-container">
+
+      <div class="interesse-cabecalho">
+        <span>THE GARAGE</span>
+        <h1>Tenho interesse</h1>
+        <p>
+          Preencha seus dados para que nossa equipe possa entrar em contato.
+        </p>
+      </div>
+
+      <div id="carregandoInteresse" class="mensagem-interesse">
+        Carregando informações do veículo...
+      </div>
+
+      <div id="veiculoInteresse" class="veiculo-interesse" hidden>
+        <p>Veículo selecionado</p>
+        <h2 id="nomeVeiculoInteresse"></h2>
+        <span id="anoVeiculoInteresse"></span>
+      </div>
+
+      <div id="erroVeiculoInteresse" class="mensagem-interesse erro" hidden>
+        Não foi possível identificar o veículo. Volte ao catálogo e tente novamente.
+      </div>
+
+      <form id="formInteresse" hidden>
+
+        <div class="campo-interesse">
+          <label for="nomeCompleto">Nome completo *</label>
+          <input
+            type="text"
+            id="nomeCompleto"
+            name="nomeCompleto"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+            maxlength="120"
+            required
+          >
+        </div>
+
+        <div class="campo-interesse">
+          <label for="email">E-mail *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="campo-interesse">
+          <label for="telefone">Telefone / WhatsApp *</label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            placeholder="(00) 00000-0000"
+            autocomplete="tel"
+            maxlength="20"
+            required
+          >
+        </div>
+
+        <div class="campo-interesse">
+          <label for="cidade">Cidade *</label>
+          <input
+            type="text"
+            id="cidade"
+            name="cidade"
+            placeholder="Digite sua cidade"
+            autocomplete="address-level2"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="campo-interesse">
+          <label for="estado">Estado *</label>
+          <select id="estado" name="estado" required>
+            <option value="">Selecione seu estado</option>
+            <option value="AC">Acre</option>
+            <option value="AL">Alagoas</option>
+            <option value="AP">Amapá</option>
+            <option value="AM">Amazonas</option>
+            <option value="BA">Bahia</option>
+            <option value="CE">Ceará</option>
+            <option value="DF">Distrito Federal</option>
+            <option value="ES">Espírito Santo</option>
+            <option value="GO">Goiás</option>
+            <option value="MA">Maranhão</option>
+            <option value="MT">Mato Grosso</option>
+            <option value="MS">Mato Grosso do Sul</option>
+            <option value="MG">Minas Gerais</option>
+            <option value="PA">Pará</option>
+            <option value="PB">Paraíba</option>
+            <option value="PR">Paraná</option>
+            <option value="PE">Pernambuco</option>
+            <option value="PI">Piauí</option>
+            <option value="RJ">Rio de Janeiro</option>
+            <option value="RN">Rio Grande do Norte</option>
+            <option value="RS">Rio Grande do Sul</option>
+            <option value="RO">Rondônia</option>
+            <option value="RR">Roraima</option>
+            <option value="SC">Santa Catarina</option>
+            <option value="SP">São Paulo</option>
+            <option value="SE">Sergipe</option>
+            <option value="TO">Tocantins</option>
+          </select>
+        </div>
+
+        <div class="campo-interesse">
+          <label for="mensagem">Mensagem (opcional)</label>
+          <textarea
+            id="mensagem"
+            name="mensagem"
+            rows="5"
+            maxlength="1000"
+            placeholder="Escreva sua dúvida ou mensagem..."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="botaoEnviarInteresse" class="botao-principal">
+          Enviar solicitação
+        </button>
+
+        <p id="mensagemFormulario" class="mensagem-formulario" role="status"></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <p>© 2026 The Garage. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

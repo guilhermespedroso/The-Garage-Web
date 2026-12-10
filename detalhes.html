@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Confira os detalhes dos veículos clássicos disponíveis na The Garage."
+  >
+
+  <title>Detalhes do veículo | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/detalhes.css">
+
+  <script type="module" src="src/js/detalhes.js" defer></script>
+</head>
+
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">THE <span>GARAGE</span></a>
+
+      <nav class="menu">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#veiculos">Veículos</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-detalhes">
+
+    <a href="index.html#veiculos" class="voltar-catalogo">
+      ← Voltar para os veículos
+    </a>
+
+    <div id="carregandoVeiculo" class="mensagem-detalhes">
+      Carregando informações do veículo...
+    </div>
+
+    <div id="detalhesVeiculo" class="detalhes-container" hidden>
+
+      <div class="detalhes-imagem">
+        <img id="detalhesImagem" src="" alt="">
+      </div>
+
+      <div class="detalhes-informacoes">
+
+        <span id="detalhesAno" class="detalhes-ano"></span>
+
+        <h1 id="detalhesNome"></h1>
+
+        <p id="detalhesPreco" class="detalhes-preco"></p>
+
+        <div class="detalhes-divisor"></div>
+
+        <h2>Sobre o veículo</h2>
+
+        <p id="detalhesDescricao" class="detalhes-descricao"></p>
+
+        <div class="detalhes-acoes">
+          <a id="botaoInteresse" href="#" class="botao-principal">
+            Tenho interesse
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="veiculoNaoEncontrado" class="mensagem-detalhes" hidden>
+      <h2>Veículo não encontrado</h2>
+      <p>Não foi possível encontrar as informações deste veículo.</p>
+
+      <a href="index.html#veiculos" class="botao-principal">
+        Voltar ao catálogo
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <p>© 2026 The Garage. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

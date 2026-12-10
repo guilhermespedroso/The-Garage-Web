@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Painel administrativo da The Garage.">
+
+  <title>Painel administrativo | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/painel.css">
+
+  <script type="module" src="src/js/painel.js"></script>
+</head>
+
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">THE <span>GARAGE</span></a>
+
+      <nav class="menu">
+        <a href="index.html">Ver site</a>
+        <button type="button" id="botaoSair" class="btn-sair">
+          Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="painel">
+
+    <div class="painel-cabecalho">
+      <div>
+        <span>ÁREA ADMINISTRATIVA</span>
+        <h1>Gerenciar veículos</h1>
+        <p>Cadastre e gerencie os automóveis disponíveis na The Garage.</p>
+      </div>
+    </div>
+
+    <section class="painel-formulario">
+      <div class="painel-titulo">
+        <h2 id="tituloFormulario">Cadastrar veículo</h2>
+        <p>Preencha as informações do automóvel.</p>
+      </div>
+
+      <form id="formVeiculo">
+
+        <input type="hidden" id="veiculoId">
+
+        <div class="campos-veiculo">
+
+          <div class="campo-painel">
+            <label for="marca">Marca</label>
+            <input
+              type="text"
+              id="marca"
+              placeholder="Ex.: Chevrolet"
+              required
+            >
+          </div>
+
+          <div class="campo-painel">
+            <label for="modelo">Modelo</label>
+            <input
+              type="text"
+              id="modelo"
+              placeholder="Ex.: Opala SS"
+              required
+            >
+          </div>
+
+          <div class="campo-painel">
+            <label for="ano">Ano</label>
+            <input
+              type="number"
+              id="ano"
+              placeholder="Ex.: 1978"
+              min="1886"
+              max="2100"
+              required
+            >
+          </div>
+
+          <div class="campo-painel">
+            <label for="preco">Preço (R$)</label>
+            <input
+              type="number"
+              id="preco"
+              placeholder="Ex.: 85000"
+              min="0"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <div class="campo-painel campo-completo">
+            <label for="imagem">URL da imagem</label>
+            <input
+              type="url"
+              id="imagem"
+              placeholder="Cole o endereço da imagem do veículo"
+              required
+            >
+          </div>
+
+          <div class="campo-painel campo-completo">
+            <label for="descricao">Descrição</label>
+            <textarea
+              id="descricao"
+              rows="5"
+              placeholder="Conte um pouco sobre o veículo..."
+              required
+            ></textarea>
+          </div>
+
+        </div>
+
+        <div class="acoes-formulario">
+          <button type="submit" class="btn" id="botaoSalvar">
+            Cadastrar veículo
+          </button>
+
+          <button type="button" id="botaoCancelar" class="btn-cancelar" hidden>
+            Cancelar edição
+          </button>
+        </div>
+
+        <p id="mensagemPainel" role="status"></p>
+
+      </form>
+    </section>
+
+    <section class="painel-veiculos">
+      <div class="painel-titulo">
+        <h2>Veículos cadastrados</h2>
+        <p>Consulte e gerencie os automóveis da loja.</p>
+      </div>
+
+      <div id="listaVeiculosAdmin" class="lista-veiculos-admin">
+        <p class="painel-vazio">Carregando veículos...</p>
+      </div>
+    </section>
+
+    <section class="painel-solicitacoes">
+      <div class="painel-titulo">
+        <h2>Solicitações de interesse</h2>
+        <p>Consulte e gerencie os contatos recebidos dos clientes.</p>
+      </div>
+
+      <div id="listaSolicitacoes" class="lista-solicitacoes">
+        <p class="painel-vazio">Carregando solicitações...</p>
+      </div>
+
+      <p id="mensagemSolicitacoes" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <p>© 2026 The Garage. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

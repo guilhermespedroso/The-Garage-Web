@@ -1,0 +1,344 @@
+/* Painel administrativo */
+
+.painel {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.painel-cabecalho {
+  margin-bottom: 40px;
+}
+
+.painel-cabecalho > div > span {
+  color: var(--vermelho);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.painel-cabecalho h1 {
+  margin: 10px 0;
+  font-size: 2rem;
+}
+
+.painel-cabecalho p {
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+.painel-formulario,
+.painel-veiculos,
+.painel-solicitacoes {
+  padding: 35px;
+  margin-bottom: 35px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.painel-titulo {
+  margin-bottom: 25px;
+}
+
+.painel-titulo h2 {
+  margin-bottom: 8px;
+  font-size: 1.4rem;
+}
+
+.painel-titulo p {
+  color: var(--cinza);
+  line-height: 1.5;
+}
+
+/* Formulário de veículos */
+
+#formVeiculo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campos-veiculo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.campo-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-painel.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo-painel label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo-painel input,
+.campo-painel textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  font: inherit;
+  outline: none;
+}
+
+.campo-painel input:focus,
+.campo-painel textarea:focus {
+  border-color: var(--vermelho);
+}
+
+.campo-painel textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.acoes-formulario {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#botaoSalvar,
+.btn-sair,
+.btn-cancelar {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 5px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#botaoSalvar,
+.btn-sair {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+#botaoSalvar:hover,
+.btn-sair:hover {
+  background: var(--vermelho-escuro);
+}
+
+#botaoSalvar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  background: #e5e5e5;
+  color: #222;
+}
+
+.btn-cancelar:hover {
+  background: #d2d2d2;
+}
+
+#mensagemPainel,
+#mensagemSolicitacoes {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Lista de veículos */
+
+.lista-veiculos-admin {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.veiculo-admin {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+.veiculo-admin img {
+  width: 100%;
+  height: 190px;
+  margin-bottom: 15px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.veiculo-admin h3 {
+  margin-bottom: 8px;
+}
+
+.veiculo-admin p {
+  margin-bottom: 12px;
+  color: var(--cinza);
+}
+
+.veiculo-admin-botoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.veiculo-admin-botoes button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.veiculo-admin-botoes .btn-editar {
+  background: #222;
+  color: var(--branco);
+}
+
+.veiculo-admin-botoes .btn-excluir {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+/* Solicitações de interesse */
+
+.lista-solicitacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.solicitacao-card {
+  padding: 22px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--branco);
+}
+
+.solicitacao-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.solicitacao-cabecalho h3 {
+  font-size: 1.1rem;
+}
+
+.solicitacao-status {
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.solicitacao-dados {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solicitacao-dados p {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.solicitacao-dados .solicitacao-mensagem {
+  padding: 13px;
+  margin-top: 5px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  color: var(--texto);
+}
+
+.solicitacao-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.seletor-status {
+  min-width: 160px;
+  padding: 10px;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px;
+  background: var(--branco);
+  font: inherit;
+}
+
+.solicitacao-acoes button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solicitacao-acoes .btn-atualizar {
+  background: #222;
+  color: var(--branco);
+}
+
+.solicitacao-acoes .btn-excluir {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.solicitacao-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.painel-vazio {
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+  .painel {
+    padding: 40px 18px 60px;
+  }
+
+  .painel-formulario,
+  .painel-veiculos,
+  .painel-solicitacoes {
+    padding: 22px;
+  }
+
+  .campos-veiculo,
+  .lista-veiculos-admin {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-painel.campo-completo {
+    grid-column: auto;
+  }
+
+  .solicitacao-acoes {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .seletor-status,
+  .solicitacao-acoes button {
+    width: 100%;
+  }
+}

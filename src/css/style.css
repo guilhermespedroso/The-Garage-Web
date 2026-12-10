@@ -1,0 +1,581 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --preto: #111111;
+  --preto-claro: #1b1b1b;
+  --vermelho: #c62828;
+  --vermelho-escuro: #a51e1e;
+  --branco: #ffffff;
+  --fundo: #f5f5f5;
+  --texto: #252525;
+  --cinza: #777777;
+  --borda: #e5e5e5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: var(--branco);
+  color: var(--texto);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+  width: 100%;
+  background: var(--preto);
+  color: var(--branco);
+  position: relative;
+  z-index: 10;
+}
+
+.cabecalho-conteudo {
+  max-width: 1200px;
+  min-height: 85px;
+  margin: 0 auto;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--branco);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.logo span {
+  color: var(--vermelho);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.menu a {
+  color: var(--branco);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--vermelho);
+}
+
+/* BOTÕES */
+
+.botao-principal,
+.botao-secundario {
+  display: inline-block;
+  padding: 14px 25px;
+  border: 1px solid var(--vermelho);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.botao-principal {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.botao-principal:hover {
+  background: var(--vermelho-escuro);
+  border-color: var(--vermelho-escuro);
+  color: var(--branco);
+}
+
+.botao-secundario {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  color: var(--branco);
+}
+
+.botao-secundario:hover {
+  background: var(--vermelho-escuro);
+  border-color: var(--vermelho-escuro);
+  color: var(--branco);
+}
+
+/* BANNER */
+
+.banner {
+  min-height: 570px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.88),
+      rgba(0, 0, 0, 0.35)
+    ),
+    url("https://images.unsplash.com/photo-1601369174893-25455a3a44a5?auto=format&fit=crop&w=2000&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.45),
+    transparent
+  );
+}
+
+.banner-conteudo {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 25px;
+  position: relative;
+  z-index: 1;
+  color: var(--branco);
+}
+
+.banner-conteudo h1 {
+  max-width: 700px;
+  margin-bottom: 20px;
+  font-size: clamp(35px, 5vw, 60px);
+  line-height: 1.15;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.banner-conteudo p {
+  max-width: 570px;
+  margin-bottom: 30px;
+  color: #dddddd;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.subtitulo {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--vermelho);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* SEÇÃO DE VEÍCULOS */
+
+.secao-veiculos {
+  padding: 90px 25px;
+  background: var(--fundo);
+}
+
+.secao-cabecalho {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.secao-cabecalho h2 {
+  margin-bottom: 15px;
+  color: var(--preto);
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.secao-cabecalho p {
+  color: var(--cinza);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FILTROS */
+
+.filtros {
+  max-width: 1200px;
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+}
+
+.campo-busca input,
+.filtros select {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--borda);
+  border-radius: 0;
+  outline: none;
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 13px;
+}
+
+.campo-busca input:focus,
+.filtros select:focus {
+  border-color: var(--vermelho);
+}
+
+/* LISTA DE VEÍCULOS */
+
+.lista-veiculos {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+
+.card-veiculo {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-veiculo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+.card-veiculo > img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: #eeeeee;
+}
+
+.card-veiculo-conteudo {
+  padding: 24px;
+}
+
+/* ANO DO VEÍCULO */
+
+.card-veiculo .ano-veiculo {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--vermelho);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* NOME DO VEÍCULO */
+
+.card-veiculo h3 {
+  min-height: 48px;
+  margin-bottom: 15px;
+  color: var(--preto);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* PREÇO */
+
+.card-veiculo .preco {
+  margin-bottom: 22px;
+  color: var(--preto);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* LINK VER DETALHES */
+
+.card-veiculo .card-veiculo-conteudo a.btn-detalhes {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0 0 6px;
+  border: none;
+  border-bottom: 2px solid var(--vermelho);
+  border-radius: 0;
+  background: transparent;
+  color: var(--preto);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.card-veiculo .card-veiculo-conteudo a.btn-detalhes:hover {
+  background: transparent;
+  color: var(--vermelho);
+  border-bottom-color: var(--vermelho-escuro);
+}
+
+/* CATÁLOGO VAZIO */
+
+.catalogo-vazio {
+  display: none;
+  max-width: 1200px;
+  margin: 30px auto 0;
+  padding: 55px 25px;
+  background: var(--branco);
+  text-align: center;
+}
+
+.mensagem-vazia {
+  color: var(--cinza);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.catalogo-vazio h3 {
+  margin-bottom: 12px;
+  color: var(--preto);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.catalogo-vazio p {
+  color: var(--cinza);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* SOBRE */
+
+.secao-sobre {
+  padding: 90px 25px;
+  background: var(--branco);
+}
+
+.sobre-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.sobre-texto h2 {
+  margin-bottom: 22px;
+  color: var(--preto);
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sobre-texto p {
+  margin-bottom: 18px;
+  color: var(--cinza);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.sobre-imagem img {
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+/* CONTATO */
+
+.secao-contato {
+  padding: 80px 25px;
+  background: var(--preto-claro);
+  color: var(--branco);
+}
+
+.contato-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contato-conteudo h2 {
+  margin-bottom: 18px;
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.contato-conteudo p {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: #cccccc;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RODAPÉ */
+
+.rodape {
+  padding: 35px 25px;
+  background: var(--preto);
+  color: var(--branco);
+}
+
+.rodape-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.rodape-conteudo p {
+  color: #cccccc;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.copyright {
+  padding-top: 22px;
+  border-top: 1px solid #333333;
+  color: #888888;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+  .lista-veiculos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .sobre-conteudo {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .sobre-imagem img {
+    height: 350px;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .campo-busca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .cabecalho-conteudo {
+    min-height: auto;
+    padding: 22px 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .menu {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .menu a {
+    font-size: 11px;
+  }
+
+  .banner {
+    min-height: 480px;
+    background-position: center;
+  }
+
+  .banner-conteudo {
+    padding: 65px 22px;
+  }
+
+  .banner-conteudo h1 {
+    font-size: 36px;
+  }
+
+  .banner-conteudo p {
+    font-size: 13px;
+  }
+
+  .secao-veiculos,
+  .secao-sobre {
+    padding: 65px 20px;
+  }
+
+  .secao-cabecalho h2,
+  .sobre-texto h2,
+  .contato-conteudo h2 {
+    font-size: 25px;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-busca {
+    grid-column: auto;
+  }
+
+  .lista-veiculos {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .card-veiculo > img {
+    height: 230px;
+  }
+
+  .card-veiculo-conteudo {
+    padding: 22px;
+  }
+
+  .sobre-imagem img {
+    height: 260px;
+  }
+
+  .rodape-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+}
