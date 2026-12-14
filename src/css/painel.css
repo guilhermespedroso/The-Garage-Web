@@ -1,3 +1,4 @@
+
 /* Painel administrativo */
 
 .painel {
@@ -30,7 +31,8 @@
 
 .painel-formulario,
 .painel-veiculos,
-.painel-solicitacoes {
+.painel-solicitacoes,
+.painel-agendamentos {
   padding: 35px;
   margin-bottom: 35px;
   background: var(--branco);
@@ -145,7 +147,8 @@
 }
 
 #mensagemPainel,
-#mensagemSolicitacoes {
+#mensagemSolicitacoes,
+#mensagemAgendamentos {
   margin-top: 15px;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -305,6 +308,88 @@
   cursor: not-allowed;
 }
 
+/* Agendamentos */
+
+.lista-agendamentos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.agendamento-card {
+  padding: 22px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--branco);
+}
+
+.agendamento-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.agendamento-cabecalho h3 {
+  font-size: 1.1rem;
+}
+
+.agendamento-status {
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #333;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.agendamento-dados {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agendamento-dados p {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.agendamento-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.agendamento-acoes button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agendamento-acoes .btn-atualizar {
+  background: #222;
+  color: var(--branco);
+}
+
+.agendamento-acoes .btn-excluir {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.agendamento-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .painel-vazio {
   color: var(--cinza);
   line-height: 1.6;
@@ -319,7 +404,8 @@
 
   .painel-formulario,
   .painel-veiculos,
-  .painel-solicitacoes {
+  .painel-solicitacoes,
+  .painel-agendamentos {
     padding: 22px;
   }
 
@@ -332,13 +418,15 @@
     grid-column: auto;
   }
 
-  .solicitacao-acoes {
+  .solicitacao-acoes,
+  .agendamento-acoes {
     align-items: stretch;
     flex-direction: column;
   }
 
   .seletor-status,
-  .solicitacao-acoes button {
+  .solicitacao-acoes button,
+  .agendamento-acoes button {
     width: 100%;
   }
 }
