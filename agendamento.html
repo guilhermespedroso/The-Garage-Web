@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Agende uma visita para conhecer de perto os veículos clássicos da The Garage."
+  >
+
+  <title>Agendar visita | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/agendamento.css">
+
+  <script type="module" src="src/js/agendamento.js" defer></script>
+</head>
+
+<body>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">THE <span>GARAGE</span></a>
+
+      <nav class="menu">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#veiculos">Veículos</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-agendamento">
+
+    <a href="index.html#veiculos" class="voltar-catalogo">
+      ← Voltar para os veículos
+    </a>
+
+    <section class="agendamento-container">
+
+      <div class="agendamento-cabecalho">
+        <h1>Agende sua visita</h1>
+        <p>
+          Escolha a melhor data e horário para conhecer de perto
+          o veículo que despertou seu interesse.
+        </p>
+      </div>
+
+      <div id="carregandoVeiculo" class="mensagem-agendamento">
+        Carregando informações do veículo...
+      </div>
+
+      <div id="veiculoAgendamento" class="veiculo-agendamento" hidden>
+        <h2>Veículo selecionado</h2>
+        <p id="nomeVeiculoAgendamento"></p>
+        <p id="anoVeiculoAgendamento"></p>
+      </div>
+
+      <div id="veiculoNaoEncontrado" class="mensagem-agendamento" hidden>
+        <h2>Veículo não encontrado</h2>
+        <p>Não foi possível encontrar as informações deste veículo.</p>
+
+        <a href="index.html#veiculos" class="botao-principal">
+          Voltar ao catálogo
+        </a>
+      </div>
+
+      <form id="formAgendamento" hidden>
+
+        <div class="campo-agendamento">
+          <label for="dataAgendamento">Data da visita</label>
+          <input
+            type="date"
+            id="dataAgendamento"
+            name="dataAgendamento"
+            required
+          >
+        </div>
+
+        <div class="campo-agendamento">
+          <label for="horarioAgendamento">Horário</label>
+          <select
+            id="horarioAgendamento"
+            name="horarioAgendamento"
+            required
+          >
+            <option value="">Selecione um horário</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </div>
+
+        <div class="campo-agendamento">
+          <label for="observacaoAgendamento">
+            Observações (opcional)
+          </label>
+
+          <textarea
+            id="observacaoAgendamento"
+            name="observacaoAgendamento"
+            rows="4"
+            placeholder="Escreva alguma informação adicional..."
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          id="botaoConfirmarAgendamento"
+          class="botao-principal"
+        >
+          Confirmar agendamento
+        </button>
+
+        <p id="mensagemAgendamento" class="mensagem-agendamento"></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <p>© 2026 The Garage. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

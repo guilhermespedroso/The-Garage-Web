@@ -37,9 +37,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const listaVeiculos = document.getElementById("listaVeiculosAdmin");
   const listaSolicitacoes = document.getElementById("listaSolicitacoes");
   const mensagemSolicitacoes = document.getElementById("mensagemSolicitacoes");
+  const listaAgendamentos = document.getElementById("listaAgendamentos");
+  const mensagemAgendamentos = document.getElementById("mensagemAgendamentos");
 
   let pararVeiculos = null;
   let pararSolicitacoes = null;
+  let pararAgendamentos = null;
+
+  // UID correto do administrador
+  const UID_ADMIN = "LIBg2lJ55MYhrTQAdiQNwRucWgt1";
 
   // Funções auxiliares
   function criarElemento(tag, classe, texto) {
@@ -63,6 +69,16 @@ document.addEventListener("DOMContentLoaded", () => {
     veiculoId.value = "";
     botaoSalvar.textContent = "Cadastrar veículo";
     botaoCancelar.hidden = true;
+  }
+
+  function formatarData(data) {
+    if (!data) return "Não informada";
+
+    const partes = data.split("-");
+
+    if (partes.length !== 3) return data;
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
   }
 
   // Cria os cards dos veículos
@@ -184,13 +200,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const seletor = criarElemento("select", "seletor-status");
     seletor.setAttribute("aria-label", "Status da solicitação");
 
-    ["Pendente", "Em atendimento", "Concluída"].forEach((opcao) => {
+    ["Pendente", "Em atendimento", "Concluída", "Cancelada"].forEach((opcao) => {
       const item = criarElemento("option", "", opcao);
       item.value = opcao;
       seletor.appendChild(item);
     });
 
-    seletor.value = ["Pendente", "Em atendimento", "Concluída"].includes(solicitacao.status)
+    seletor.value = ["Pendente", "Em atendimento", "Concluída", "Cancelada"].includes(solicitacao.status)
       ? solicitacao.status
       : "Pendente";
 
@@ -272,6 +288,135 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Cria os cards dos agendamentos
+  function criarCardAgendamento(agendamento) {
+    const card = criarElemento("article", "agendamento-card");
+    const cabecalho = criarElemento("div", "agendamento-cabecalho");
+    const dados = criarElemento("div", "agendamento-dados");
+    const acoes = criarElemento("div", "agendamento-acoes");
+    const veiculo = agendamento.veiculo || {};
+
+    cabecalho.append(
+      criarElemento("h3", "", `${veiculo.marca || ""} ${veiculo.modelo || ""}`.trim() || "Veículo não identificado"),
+      criarElemento("span", "agendamento-status", agendamento.status || "Pendente")
+    );
+
+    const informacoes = [
+      `Cliente ID: ${agendamento.clienteId || "Não informado"}`,
+      `Ano do veículo: ${veiculo.ano || "Não informado"}`,
+      `Data da visita: ${formatarData(agendamento.data)}`,
+      `Horário: ${agendamento.horario || "Não informado"}`,
+      `Observações: ${agendamento.observacao || "Nenhuma observação."}`
+    ];
+
+    informacoes.forEach((texto, indice) => {
+      const classe = indice === 4 ? "agendamento-observacao" : "";
+      dados.appendChild(criarElemento("p", classe, texto));
+    });
+
+    const seletor = criarElemento("select", "seletor-status");
+    seletor.setAttribute("aria-label", "Status do agendamento");
+
+    ["Pendente", "Confirmado", "Concluído", "Cancelado"].forEach((opcao) => {
+      const item = criarElemento("option", "", opcao);
+      item.value = opcao;
+      seletor.appendChild(item);
+    });
+
+    seletor.value = ["Pendente", "Confirmado", "Concluído", "Cancelado"].includes(agendamento.status)
+      ? agendamento.status
+      : "Pendente";
+
+    const atualizar = criarElemento("button", "btn-atualizar", "Atualizar status");
+    atualizar.type = "button";
+
+    atualizar.addEventListener("click", async () => {
+      atualizar.disabled = true;
+
+      try {
+        await updateDoc(doc(db, "agendamentos", agendamento.id), {
+          status: seletor.value,
+          atualizadoEm: serverTimestamp()
+        });
+
+        mensagemAgendamentos.textContent =
+          "Status do agendamento atualizado com sucesso.";
+
+      } catch (erro) {
+        console.error("Erro ao atualizar agendamento:", erro);
+
+        mensagemAgendamentos.textContent =
+          "Não foi possível atualizar o status do agendamento.";
+      }
+
+      atualizar.disabled = false;
+    });
+
+    const excluir = criarElemento("button", "btn-excluir", "Excluir");
+    excluir.type = "button";
+
+    excluir.addEventListener("click", async () => {
+      if (!confirm("Deseja realmente excluir este agendamento?")) {
+        return;
+      }
+
+      excluir.disabled = true;
+
+      try {
+        await deleteDoc(doc(db, "agendamentos", agendamento.id));
+
+        mensagemAgendamentos.textContent =
+          "Agendamento excluído com sucesso.";
+
+      } catch (erro) {
+        console.error("Erro ao excluir agendamento:", erro);
+
+        mensagemAgendamentos.textContent =
+          "Não foi possível excluir o agendamento.";
+
+        excluir.disabled = false;
+      }
+    });
+
+    acoes.append(seletor, atualizar, excluir);
+    card.append(cabecalho, dados, acoes);
+
+    return card;
+  }
+
+  // Busca os agendamentos recebidos
+  function carregarAgendamentos() {
+    pararAgendamentos = onSnapshot(collection(db, "agendamentos"), (snapshot) => {
+      listaAgendamentos.innerHTML = "";
+
+      if (snapshot.empty) {
+        listaAgendamentos.appendChild(
+          criarElemento("p", "painel-vazio", "Nenhum agendamento recebido até o momento.")
+        );
+        return;
+      }
+
+      const agendamentos = snapshot.docs.map((documento) => ({
+        id: documento.id,
+        ...documento.data()
+      }));
+
+      agendamentos.sort((a, b) => {
+        return (b.criadoEm?.toMillis() || 0) - (a.criadoEm?.toMillis() || 0);
+      });
+
+      agendamentos.forEach((agendamento) => {
+        listaAgendamentos.appendChild(criarCardAgendamento(agendamento));
+      });
+
+    }, (erro) => {
+      console.error("Erro ao carregar agendamentos:", erro);
+
+      mensagemAgendamentos.textContent =
+        "Não foi possível carregar os agendamentos. Verifique as regras do Firestore.";
+    });
+  }
+
   // Cadastra ou edita um veículo
   formVeiculo.addEventListener("submit", async (evento) => {
     evento.preventDefault();
@@ -348,12 +493,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Verifica se o usuário está conectado
+  // Verifica se o usuário é o administrador
   onAuthStateChanged(auth, (usuario) => {
-    if (!usuario) {
+    if (!usuario || usuario.uid !== UID_ADMIN) {
       if (pararVeiculos) pararVeiculos();
       if (pararSolicitacoes) pararSolicitacoes();
+      if (pararAgendamentos) pararAgendamentos();
 
+      signOut(auth);
       window.location.replace("login.html");
       return;
     }
@@ -362,5 +509,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!pararVeiculos) carregarVeiculos();
     if (!pararSolicitacoes) carregarSolicitacoes();
+    if (!pararAgendamentos) carregarAgendamentos();
   });
 });

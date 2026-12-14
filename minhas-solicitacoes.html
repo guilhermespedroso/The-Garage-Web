@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Acompanhe suas solicitações de interesse na The Garage."
+  >
+
+  <title>Minhas Solicitações | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/minhas-solicitacoes.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script type="module" src="src/js/minhas-solicitacoes.js"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="index.html#veiculos">Veículos</a>
+        <a href="minhas-solicitacoes.html">Solicitações</a>
+        <a href="minhas-visitas.html">Minhas Visitas</a>
+        <a href="index.html#sobre">Sobre nós</a>
+        <a href="index.html#contato">Contato</a>
+        <button type="button" id="botaoSair" class="botao-sair">
+          Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-solicitacoes">
+    <div class="container">
+      <section class="solicitacoes-cabecalho">
+        <span class="subtitulo">THE GARAGE • ÁREA DO CLIENTE</span>
+
+        <h1>Minhas <span>solicitações</span></h1>
+
+        <p>
+          Acompanhe o andamento dos veículos pelos quais você demonstrou
+          interesse.
+        </p>
+
+        <h2 id="nomeCliente"></h2>
+      </section>
+
+      <section class="solicitacoes-conteudo">
+        <div id="carregandoSolicitacoes">
+          Carregando suas solicitações...
+        </div>
+
+        <div id="listaSolicitacoes"></div>
+
+        <div id="mensagemSolicitacoes" hidden>
+          <h3>Você ainda não possui solicitações.</h3>
+
+          <p>
+            Explore nossa coleção e encontre seu próximo clássico.
+          </p>
+
+          <a href="index.html#veiculos" class="botao-principal">
+            Explorar veículos
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+      <p>Paixão por clássicos. História sobre rodas.</p>
+
+      <span class="copyright">
+        © 2026 The Garage. Todos os direitos reservados.
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const detalhesPreco = document.getElementById("detalhesPreco");
   const detalhesDescricao = document.getElementById("detalhesDescricao");
   const botaoInteresse = document.getElementById("botaoInteresse");
+  const botaoAgendamento = document.getElementById("botaoAgendamento");
 
   const parametros = new URLSearchParams(window.location.search);
   const veiculoId = parametros.get("id");
@@ -75,6 +76,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       "Entre em contato para saber mais sobre este veículo.";
 
     botaoInteresse.href = `interesse.html?veiculoId=${encodeURIComponent(veiculoId)}`;
+
+    if (botaoAgendamento) {
+      botaoAgendamento.href = `agendamento.html?veiculoId=${encodeURIComponent(veiculoId)}`;
+    }
 
     carregandoVeiculo.hidden = true;
     detalhesVeiculo.hidden = false;

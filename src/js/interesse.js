@@ -1,5 +1,5 @@
 
-import { db } from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
   doc,
@@ -90,6 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
   formInteresse.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
+    const usuario = auth.currentUser;
+
+    if (!usuario) {
+      mensagemFormulario.textContent =
+        "Faça login na sua conta de cliente antes de enviar uma solicitação.";
+      return;
+    }
+
     if (!dadosVeiculo) {
       mensagemFormulario.textContent =
         "Não foi possível identificar o veículo selecionado.";
@@ -103,6 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
       cidade: cidade.value.trim(),
       estado: estado.value,
       mensagem: mensagem.value.trim(),
+
+      clienteId: usuario.uid,
 
       veiculoId: dadosVeiculo.id,
 

@@ -3,7 +3,8 @@ import { auth } from "./firebase.js";
 
 import {
   signInWithEmailAndPassword,
-  onAuthStateChanged
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -12,14 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const senha = document.getElementById("senha");
   const mensagemLogin = document.getElementById("mensagemLogin");
 
+  const UID_ADMIN = "LIBg2lJ55MYhrTQAdiQNwRucWgt1";
+
   function mostrarMensagem(mensagem) {
     mensagemLogin.textContent = mensagem;
   }
 
-  onAuthStateChanged(auth, (usuario) => {
-    if (usuario) {
-      window.location.href = "painel.html";
+  onAuthStateChanged(auth, async (usuario) => {
+    if (!usuario) return;
+
+    if (usuario.uid === UID_ADMIN) {
+      window.location.replace("painel.html");
+      return;
     }
+
+    await signOut(auth);
+    mostrarMensagem("Esta conta não possui acesso administrativo.");
   });
 
   formLogin.addEventListener("submit", async (evento) => {
@@ -36,13 +45,20 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       mostrarMensagem("Verificando acesso...");
 
-      await signInWithEmailAndPassword(
+      const resultado = await signInWithEmailAndPassword(
         auth,
         emailInformado,
         senhaInformada
       );
 
-      window.location.href = "painel.html";
+      if (resultado.user.uid !== UID_ADMIN) {
+        await signOut(auth);
+        mostrarMensagem("Esta conta não possui acesso administrativo.");
+        return;
+      }
+
+      window.location.replace("painel.html");
+
     } catch (erro) {
       console.error("Erro ao realizar login:", erro);
 

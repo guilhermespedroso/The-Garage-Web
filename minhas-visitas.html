@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Acompanhe seus agendamentos de visitas na The Garage."
+  >
+
+  <title>Minhas Visitas | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/minhas-visitas.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script type="module" src="src/js/minhas-visitas.js"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="index.html#veiculos">Veículos</a>
+        <a href="minhas-solicitacoes.html">Solicitações</a>
+        <a href="minhas-visitas.html">Minhas Visitas</a>
+        <a href="index.html#sobre">Sobre nós</a>
+        <a href="index.html#contato">Contato</a>
+        <button type="button" id="botaoSair" class="botao-sair">
+          Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-visitas">
+    <div class="container">
+      <section class="visitas-cabecalho">
+        <span class="subtitulo">THE GARAGE • ÁREA DO CLIENTE</span>
+
+        <h1>Minhas <span>visitas</span></h1>
+
+        <p>
+          Acompanhe suas visitas agendadas e consulte as atualizações
+          realizadas pela nossa equipe.
+        </p>
+
+        <h2 id="nomeCliente"></h2>
+      </section>
+
+      <section class="visitas-conteudo">
+        <div id="carregandoVisitas">
+          Carregando seus agendamentos...
+        </div>
+
+        <div id="listaVisitas"></div>
+
+        <div id="mensagemVisitas" hidden>
+          <h3>Você ainda não possui visitas agendadas.</h3>
+
+          <p>
+            Escolha um clássico da nossa coleção e agende uma visita.
+          </p>
+
+          <a href="index.html#veiculos" class="botao-principal">
+            Explorar veículos
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+      <p>Paixão por clássicos. História sobre rodas.</p>
+
+      <span class="copyright">
+        © 2026 The Garage. Todos os direitos reservados.
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

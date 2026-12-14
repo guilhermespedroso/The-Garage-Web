@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Acesse sua conta na The Garage e acompanhe suas solicitações."
+  >
+
+  <title>Área do Cliente | The Garage</title>
+
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/login.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script type="module" src="src/js/login-cliente.js"></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="index.html#veiculos">Veículos</a>
+        <a href="index.html#sobre">Sobre nós</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-login">
+    <section class="login-container">
+      <div class="login-titulo">
+        <span>THE GARAGE • ÁREA DO CLIENTE</span>
+
+        <h1>Bem-vindo de volta!</h1>
+
+        <p>
+          Entre na sua conta para acompanhar suas solicitações
+          de interesse.
+        </p>
+      </div>
+
+      <form id="formLogin">
+        <div class="campo-login">
+          <label for="email">E-mail</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Digite seu e-mail"
+            required
+          >
+        </div>
+
+        <div class="campo-login">
+          <label for="senha">Senha</label>
+
+          <input
+            type="password"
+            id="senha"
+            placeholder="Digite sua senha"
+            required
+          >
+        </div>
+
+        <p class="mensagem-login" id="mensagemLogin"></p>
+
+        <button type="submit" class="btn">
+          Entrar na minha conta
+        </button>
+      </form>
+
+      <p class="cadastro-link">
+        Ainda não possui uma conta?
+        <a href="cadastro-cliente.html">Cadastre-se</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <a href="index.html" class="logo"> THE <span>GARAGE</span> </a>
+
+      <p>Paixão por clássicos. História sobre rodas.</p>
+
+      <span class="copyright">
+        © 2026 The Garage. Todos os direitos reservados.
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
